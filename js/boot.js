@@ -74,7 +74,7 @@ $('suGo').onclick = () => {
   if (!sess) return bad(null, L('Khtar ch7al mn seance f nhar.'));
   if (!days) return bad(null, L('Khtar ch7al mn nhar f simana.'));
   const c = calcPlan(sex, age, h, w, goal, days, sess);
-  pending = { plan: { sex, age, heightCm: h, goalKg: goal, kcal: c.kcal, proteinG: c.proteinG, startDate: st, sessionsPerDay: sess, daysPerWeek: days, planAt: today(), goalType: c.type }, weightKg: Math.round(w * 10) / 10 };
+  pending = { plan: { sex, age, heightCm: h, goalKg: goal, kcal: c.kcal, proteinG: c.proteinG, startDate: st, sessionsPerDay: sess, daysPerWeek: days, planAt: today(), goalType: c.type, week: weekFromPattern(days) }, weightKg: Math.round(w * 10) / 10 };
   msg.textContent = '';
   $('suKcal').textContent = c.kcal + ' kcal'; $('suProt').textContent = c.proteinG + ' g';
   const wk = Math.abs(c.weekly).toFixed(1);
@@ -91,12 +91,14 @@ $('suEnter').onclick = () => {
   if (!pending) return;
   S.plan = pending.plan;
   S.settings.menuV = 1; // a new user starts with an empty food list
-  const d = today(); if (!S.checkins[d]) S.checkins[d] = { date: d, weightKg: pending.weightKg, note: 'Wazn d l-bdya', savedAt: new Date().toISOString() };
+  // The starting weight is the weigh-in of the first day (today when that day is still ahead).
+  const d = pending.plan.startDate <= today() ? pending.plan.startDate : today();
+  if (!S.checkins[d]) S.checkins[d] = { date: d, weightKg: pending.weightKg, note: 'Wazn d l-bdya', savedAt: new Date().toISOString() };
   persist(); pending = null; enterApp();
 };
 
 /* ---------- boot ---------- */
-function renderAll(force){ if (!hasPlan(S.plan)) return; renderPlanBanner(); renderStats(); renderSession(force); renderChart(); renderTable(); renderMeals(); renderWater(); renderBackupBanner(); renderProgression(); renderRecap(); renderNudge(); renderMyFoods(); renderPhotos(); }
+function renderAll(force){ if (!hasPlan(S.plan)) return; renderPlanBanner(); renderStats(); renderSession(force); renderChart(); renderTable(); renderMeals(); renderWater(); renderBackupBanner(); renderProgression(); renderRecap(); renderNudge(); renderMyFoods(); renderPhotos(); wkRender(); }
 function setView(v){ view = v; $('vWeek').setAttribute('aria-pressed', v === 'week'); $('vMonth').setAttribute('aria-pressed', v === 'month'); renderChart(); renderTable(); }
 $('vWeek').onclick = () => setView('week'); $('vMonth').onclick = () => setView('month');
 $('vRange').addEventListener('click', e => {
@@ -105,8 +107,8 @@ $('vRange').addEventListener('click', e => {
   $('vRange').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
   renderChart();
 });
-load(); migrateMenu(); applyTheme(); showStorageState();
-$('ciDate').value = today(); renderFoods(); syncSettingsUI();
+load(); migrateWeek(); migrateMenu(); applyTheme(); showStorageState();
+$('ciDate').value = today(); syncSettingsUI(); wkLoad();
 if (hasPlan(S.plan)) enterApp(); else showSetup();
 applyLang();
 // Splash: the logo shows first, then the first screen comes in.
@@ -118,9 +120,10 @@ applyLang();
     setTimeout(() => sp.remove(), 450);
   }, calm ? 150 : 1500);
 })();
-// A new day starts while the app stays open in the background: refresh when it comes back.
+// A new day starts while the app stays open in the background: save what was typed when it leaves, refresh when it comes back.
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (hasPlan(S.plan) && !$('progress').hidden) renderChart(); }, 150); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden){ if (sessDirty) saveSession(true); } else renderAll(); });
+window.addEventListener('pagehide', () => { if (sessDirty) saveSession(true); });
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 // Updates: check for a new version on every open, and when a new one takes over, reload once so it shows right away.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){

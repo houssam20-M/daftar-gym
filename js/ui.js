@@ -43,7 +43,6 @@ function syncSettingsUI(){ setRadio('setTheme', S.settings.theme || 'auto'); set
 function setLang(v){
   S.settings.lang = v === 'en' ? 'en' : 'dar'; persist();
   document.querySelectorAll('.msg').forEach(m => { m.textContent = ''; });
-  renderFoods();
-  if (!$('setup').hidden){ $('suResult').hidden = true; $('suForm').hidden = false; } else { sessDirty = false; renderAll(true); }
+  if ($('setup').hidden){ sessDirty = false; renderAll(true); } else { $('suResult').hidden = true; $('suForm').hidden = false; }
   applyLang(); syncSettingsUI();
 }

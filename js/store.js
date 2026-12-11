@@ -2,8 +2,10 @@
 /* ---------- storage: everything lives in this phone's localStorage ---------- */
 const KEY = 'daftar-gym-v1';
 // No built-in numbers: every phone starts empty and fills these in on the first-run screen.
-// sessionsPerDay: 1 or 2. daysPerWeek: 3 to 7. planAt: the day he last chose them (the monthly reminder counts from it).
-const DEF = { heightCm:null, goalKg:null, kcal:null, proteinG:null, startDate:null, sex:null, age:null, kcalAt:null, sessionsPerDay:null, daysPerWeek:null, planAt:null, goalType:null, lightDay:null };
+// week: his programme, one entry per weekday (see js/session.js). sessionsPerDay (1 or 2) and daysPerWeek (3 to 7)
+// only feed the calorie estimate. planAt: the day he last saved his programme (the monthly reminder counts from it).
+const DEF = { heightCm:null, goalKg:null, kcal:null, proteinG:null, startDate:null, sex:null, age:null, kcalAt:null, sessionsPerDay:null, daysPerWeek:null, planAt:null, goalType:null, lightDay:null, week:null };
+let weekMissing = false; // an older save had no week yet: its rotation is turned into one at start
 let S = { plan:{}, settings:{}, checkins:{}, sessions:{}, meals:[], rests:{}, water:{}, foods:[], swaps:{}, dayfood:{}, menu:[] };
 let plan = { ...DEF }, checkins = [], sessions = [], meals = [], view = 'week', storageOk = true, lang = 'en';
 const $ = id => document.getElementById(id);
@@ -11,6 +13,7 @@ function clean(o){
   const out = { plan:{}, settings:{}, checkins:{}, sessions:{}, meals:[], rests:{}, water:{}, foods:[], swaps:{}, dayfood:{}, menu:[] };
   if (!o || typeof o !== 'object') return out;
   if (o.plan && typeof o.plan === 'object') for (const k in DEF) if (o.plan[k] != null) out.plan[k] = o.plan[k];
+  out.plan.week = cleanWeek(out.plan.week);
   if (o.settings && typeof o.settings === 'object'){
     if (['auto','light','dark'].includes(o.settings.theme)) out.settings.theme = o.settings.theme;
     if (['khdar', 'majorelle', 'zafran', 'ward', 'zitoun', 'bnafsaji'].includes(o.settings.palette)) out.settings.palette = o.settings.palette;
@@ -42,8 +45,27 @@ function clean(o){
   if (Array.isArray(o.meals)) out.meals = o.meals.filter(m => m && isDate(m.date || '')).map(m => ({ id:String(m.id || (m.ts + '-' + Math.random().toString(36).slice(2,7))), ts:Number(m.ts) || 0, date:m.date, text:String(m.text || ''), kcal:Number(m.kcal) || 0, proteinG:Number(m.proteinG) || 0, off:!!m.off }));
   return out;
 }
+// His week, checked piece by piece. Anything wrong falls back on the base programme.
+function cleanWeek(w){
+  if (!Array.isArray(w)) return JSON.parse(JSON.stringify(DEF_WEEK));
+  const out = [];
+  for (let i = 0; i < 7; i++){
+    const d = w[i] && typeof w[i] === 'object' ? w[i] : {}, type = ['train','light','rest'].includes(d.type) ? d.type : 'train';
+    const items = Array.isArray(d.items) ? d.items.filter(it => it && typeof it === 'object').slice(0, 20).map((it, j) => ({
+      id: typeof it.id === 'string' && /^[a-z0-9-]{1,30}$/.test(it.id) ? it.id : 'u' + i + '-' + j + 'x',
+      name: String(it.name == null ? '' : it.name).slice(0, 40), sets: Math.max(1, Math.min(10, Math.round(Number(it.sets) || 3))),
+      reps: String(it.reps == null ? '10-12' : it.reps).slice(0, 12), w: it.w === 0 ? 0 : 1 })) : [];
+    // the base letter is kept only while the day still shows the base list
+    const base = type === 'train' && ['A','B','C'].includes(d.base) && !items.length ? d.base : '';
+    out.push({ type, name: typeof d.name === 'string' ? d.name.slice(0, 24) : '', base, items });
+  }
+  return out;
+}
 function load(){
-  try { const raw = localStorage.getItem(KEY); if (raw) S = clean(JSON.parse(raw)); } catch (e) { storageOk = false; }
+  let o = null;
+  try { const raw = localStorage.getItem(KEY); if (raw) o = JSON.parse(raw); } catch (e) { storageOk = false; }
+  S = clean(o);
+  weekMissing = !!o && typeof o === 'object' && !!o.plan && !Array.isArray(o.plan.week);
   // One-time move: English is now the app's main language. After this, his own choice is kept.
   if (S.settings.v !== 2){ S.settings.v = 2; delete S.settings.lang; persist(); }
   else sync();

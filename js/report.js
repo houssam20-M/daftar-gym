@@ -1,17 +1,40 @@
 // report.js - the report for the coach, plan settings and the backup.
 /* ---------- report for the coach (always in English so any coach or model reads it) ---------- */
+// The report is always in English, so names go through EN here and not through L().
+const en = s => EN[s] || s;
+// A set as the coach reads it: the name, the kg, the reps, done or not.
+function setInReport(k, it){
+  const name = it.name || (EXINFO[k] ? en(EXINFO[k].name) : k);
+  return name + (it.kg != null ? ' ' + it.kg + 'kg' : '') + (it.reps != null ? ' x' + it.reps : '') + (it.done ? ' done' : ' NOT done');
+}
+// The day of a saved session: a base letter, a light day, a rest day, his own name, or a weekday (D0..D6).
+function dayInReport(d){
+  if (/^[ABC]$/.test(d)) return 'day ' + d;
+  if (d === 'L') return 'light day';
+  if (d === 'R') return 'rest';
+  return /^D[0-6]$/.test(d) ? WEEK_EN[+d.slice(1)] : d;
+}
+// One line of the programme: off, light, or the exercises with their sets and reps.
+function dayInProgramme(d){
+  if (d.type === 'rest') return 'off';
+  if (d.type === 'light') return 'light: ' + LIGHT.map(x => en(x[1])).join(', ');
+  const items = (d.base && !d.items.length ? PROGRAM[d.base].am.concat(PROGRAM[d.base].pm).map(x => en(x[1]) + ' ' + x[2] + 'x' + en(x[3])) : d.items.map(it => it.name + ' ' + it.sets + 'x' + it.reps)).join(', ');
+  return (d.name ? d.name + ': ' : '') + (items || '(empty)');
+}
 function report(){
   const R = [], info = dayInfo();
   R.push('GYM REPORT ' + today() + ' (from the Daftar l-Gym app)');
-  R.push('Plan: ' + (plan.sex ? (plan.sex === 'f' ? 'female, ' : 'male, ') : '') + (plan.age ? plan.age + 'y, ' : '') + plan.heightCm + ' cm, goal ' + plan.goalKg + ' kg, ' + plan.kcal + ' kcal + ' + plan.proteinG + ' g protein/day, start ' + plan.startDate + ', ' + sessPerDay() + ' session(s)/day, ' + daysPerWeek() + ' days/week. Today = week ' + info.week + ', day ' + info.day + '.');
-  R.push(''); R.push('WEIGH-INS:');
+  R.push('Plan: ' + (plan.sex ? (plan.sex === 'f' ? 'female, ' : 'male, ') : '') + (plan.age ? plan.age + 'y, ' : '') + plan.heightCm + ' cm, goal ' + plan.goalKg + ' kg, ' + plan.kcal + ' kcal + ' + plan.proteinG + ' g protein/day, start ' + plan.startDate + '. Today = week ' + info.week + '.');
+  R.push(''); R.push('PROGRAMME (Monday first):');
+  (S.plan.week || DEF_WEEK).forEach((d, i) => R.push('  ' + WEEK_EN[i] + ': ' + dayInProgramme(d)));
+  R.push(''); R.push('WEIGH-INS:')
   if (!checkins.length) R.push('  (none yet)');
   checkins.forEach(c => R.push('  ' + c.date + ': ' + c.weightKg + ' kg' + (c.waistCm != null ? ', waist ' + c.waistCm + ' cm' : '') + (c.lifts != null ? ', lifts ' + c.lifts : '') + (c.walkDays != null ? ', walk ' + c.walkDays + '/7' : '') + (c.sleepH != null ? ', sleep ' + c.sleepH + 'h' : '') + (c.energy != null ? ', energy ' + c.energy + '/5' : '') + (c.dietDays != null ? ', diet ' + c.dietDays + '/7' : '') + (c.cheat ? ', bread/sugar: ' + c.cheat : '') + (c.note ? ' | ' + c.note : '')));
   R.push(''); R.push('SESSIONS (last 14, newest first):');
   if (!sessions.length) R.push('  (none yet)');
   sessions.slice(0, 14).forEach(s => {
-    const items = Object.keys(s.items || {}).map(k => k + (s.items[k].kg != null ? ' ' + s.items[k].kg + 'kg' : '') + (s.items[k].done ? ' done' : ' NOT done')).join(', ');
-    R.push('  ' + s.date + ' day ' + s.day + ' (week ' + s.week + ')' + (s.feel ? ', felt ' + s.feel : '') + ': ' + (items || 'nothing ticked') + (s.note ? ' | ' + s.note : ''));
+    const items = Object.keys(s.items || {}).map(k => setInReport(k, s.items[k] || {})).join(', ');
+    R.push('  ' + s.date + ' ' + dayInReport(s.day) + ' (week ' + s.week + ')' + (s.feel ? ', felt ' + s.feel : '') + ': ' + (items || 'nothing ticked') + (s.note ? ' | ' + s.note : ''));
   });
   R.push(''); R.push('FOOD (last 7 days):');
   const byDay = {}; meals.forEach(m => { (byDay[m.date] = byDay[m.date] || []).push(m); });
@@ -39,27 +62,25 @@ $('repCopy').onclick = () => copyText(report(), $('repBox'), $('repMsg'), L('Tns
 /* ---------- settings, plan, backup ---------- */
 document.querySelectorAll('input[name="setTheme"]').forEach(r => r.addEventListener('change', () => { S.settings.theme = r.value; persist(); applyTheme(); }));
 document.querySelectorAll('input[name="setLang"], input[name="suLang"]').forEach(r => r.addEventListener('change', () => setLang(r.value)));
-function fillPlan(){ $('pHeight').value = plan.heightCm; $('pGoal').value = plan.goalKg; $('pStart').value = plan.startDate; $('pKcal').value = plan.kcal; $('pProt').value = plan.proteinG; setRadio('pSess', sessPerDay()); setRadio('pDays', daysPerWeek()); if ($('pLight')) $('pLight').value = lightDay() >= 0 ? String(lightDay()) : ''; }
+function fillPlan(){ $('pHeight').value = plan.heightCm; $('pGoal').value = plan.goalKg; $('pStart').value = plan.startDate; $('pKcal').value = plan.kcal; $('pProt').value = plan.proteinG; }
 $('pSave').onclick = () => {
   const h = numOrNull('pHeight'), g = numOrNull('pGoal'), k = numOrNull('pKcal'), p = numOrNull('pProt'), st = $('pStart').value, msg = $('pMsg');
   if (!h || !g || !k || !p || !/^\d{4}-\d{2}-\d{2}$/.test(st)){ msg.textContent = L('3emmer ga3 l-khanat.'); return; }
-  const sess = Number(radioVal('pSess')) || sessPerDay(), days = Number(radioVal('pDays')) || daysPerWeek();
-  const ldRaw = $('pLight') ? $('pLight').value : '', ld = ldRaw === '' ? null : Number(ldRaw);
-  S.plan = { ...S.plan, heightCm:h, goalKg:g, kcal:k, proteinG:p, startDate:st, sessionsPerDay:sess, daysPerWeek:days, lightDay:ld, planAt:today() };
+  S.plan = { ...S.plan, heightCm:h, goalKg:g, kcal:k, proteinG:p, startDate:st, kcalAt: k === S.plan.kcal ? S.plan.kcalAt : today() };
   msg.textContent = persist() ? L('L-plan tsejjel.') : L('Ma tsejjelch.'); sessDirty = false; renderAll(true);
 };
-/* ---------- monthly plan reminder: after 30 days on the same choice, ask once ---------- */
+/* ---------- monthly programme reminder: after 30 days on the same programme, ask once ---------- */
 function renderPlanBanner(){
   const b = $('bannerPlan'); if (!b) return;
   if (!hasPlan(S.plan)){ b.hidden = true; return; }
   const since = (dnum(today()) - dnum(plan.planAt || plan.startDate)) / 864e5;
   if (since < 30){ b.hidden = true; return; }
-  $('bannerPlanText').textContent = L('Daz chhar 3la l-plan dyalek: {0} f nhar, {1} iyam f simana. Bghiti tbeddel?', L(sessPerDay() === 2 ? 'jouj seances' : 'seance wa7da'), daysPerWeek());
+  $('bannerPlanText').textContent = L('Daz chhar 3la l-program dyalek. Bghiti tbeddel fih?');
   b.hidden = false;
 }
 $('bannerPlanGo').onclick = () => {
   location.hash = 'kter';
-  setTimeout(() => { const t = $('pSess1'); if (t) t.closest('.field').scrollIntoView({ block:'center', behavior:'smooth' }); }, 120);
+  setTimeout(() => { const t = $('weekProg'); if (t) t.scrollIntoView({ block:'start', behavior:'smooth' }); }, 120);
 };
 $('bannerPlanKeep').onclick = () => { S.plan = { ...S.plan, planAt: today() }; persist(); renderPlanBanner(); };
 
@@ -96,7 +117,7 @@ twoStep($('bkImport'), 'Rje3 n-nskha', () => {
     const parsed = clean(JSON.parse($('bkBox').value));
     if (!Object.keys(parsed.checkins).length && !Object.keys(parsed.sessions).length && !parsed.meals.length && !Object.keys(parsed.plan).length){ msg.textContent = L('Had n-nskha khawya wla machi dyal had l-app.'); return; }
     if (!hasPlan(parsed.plan)) parsed.plan = S.plan;
-    S = parsed; const ok = persist(); applyTheme(); fillPlan(); setLang(lang);
+    S = parsed; const ok = persist(); applyTheme(); fillPlan(); wkLoad(); setLang(lang);
     msg.textContent = ok ? L('N-nskha rej3at.') : L('Ma rej3atch.');
   } catch (e) { msg.textContent = L('N-ness li lse9ti machi nskha s7i7a.'); }
 });

@@ -6,7 +6,7 @@ const EN = {
   'Alwan':'Colours', 'Khdar':'Jade', 'Zafran':'Saffron', 'Ward':'Rose', 'Zitoun':'Olive', 'Bnafsaji':'Violet',
   'Zad mn l-bdya':'Gained since start', 'Tbeddel mn l-bdya':'Change since start', 'Ta7t l-wazn l-3adi':'Under a healthy weight',
   'Hadafek tn9es. Jismek kay7re9 te9riban {0} kcal f nhar m3a t-tmrin. B had l-calories ghadi tn9es te9riban {1} kg f simana, bla ma tkhser l-3adala.':'Your goal is to lose weight. Your body burns about {0} kcal a day with training. With these calories you will lose about {1} kg a week without losing muscle.', 'Hadafek tzid. Jismek kay7re9 te9riban {0} kcal f nhar m3a t-tmrin. B had l-calories ghadi tzid te9riban {1} kg f simana, ktar men l-3adala o 9lil men ch-ch7em.':'Your goal is to gain weight. Your body burns about {0} kcal a day with training. With these calories you will gain about {1} kg a week, mostly muscle and little fat.', 'Hadafek tb9a f nefs l-wazn o tbni l-3adala. Jismek kay7re9 te9riban {0} kcal f nhar m3a t-tmrin, so katakol nefs l-calories.':'Your goal is to keep your weight and build muscle. Your body burns about {0} kcal a day with training, so you eat the same.', 'Hadaf: tzid. Khdem t9il o zid l-wazn kol merra.':'Goal: gain. Train heavy and add weight every time.', 'Hadaf: tb9a f l-wazn o tbni l-3adala.':'Goal: keep your weight and build muscle.', 'Hadaf: tn9es. Bzaf d l-mchi o l-7adid bach t7fed l-3adala.':'Goal: lose. Plenty of walking, and weights to keep your muscle.', '15-20 d9i9a':'15-20 min', '15 d9i9a':'15 min', 'L-hadaf dyalek: {0} kcal o {1} g protein f nhar. Zid l-wejbat li katakol, o 3ellem 3lihom kol nhar.':'Your target: {0} kcal and {1} g protein a day. Add the meals you eat, and tick them each day.', 'L-lista kamla fiha {0} kcal, o l-hadaf {1}. Beddel l-kemmiyat bach yt9arbo.':'Your full list adds up to {0} kcal and the target is {1}. Change the amounts so they match.', 'Fetti l-hadaf b {0} kcal lyoum.':'You are {0} kcal over today.', '✓ Wselti l-hadaf dyal lyoum.':'✓ You reached today\'s target.', 'L-lista khawya. Zid l-wejbat li katakol (Ftour, Ghda...) b l-calories o l-protein dyalhom, bach l-majmou3 ywsel l {0} kcal.':'Your list is empty. Add the meals you eat (breakfast, lunch...) with their calories and protein, so the total reaches {0} kcal.', 'Zid wejba l l-lista dyalek':'Add a meal to your list', 'Matalan: Ftour':'E.g. Breakfast', 'Ach fiha (ila bghiti)':'What is in it (optional)', 'Matalan: 3 bidat + chofan':'E.g. 3 eggs + oats', 'Zid':'Add', 'L-lista khawya':'The list is empty',
-  'Ch7al mn seance f nhar?':'Sessions per day?', 'Seances f nhar':'Sessions per day', 'Wa7da':'One', 'Jouj (sba7 o 3chiya)':'Two (morning and evening)', 'Ch7al mn nhar f simana?':'Training days per week?', 'Iyam f simana':'Days per week', 'T9der tbeddelhom kol chhar f "Kter".':'You can change these every month in "More".', 'Khtar ch7al mn seance f nhar.':'Choose how many sessions a day.', 'Khtar ch7al mn nhar f simana.':'Choose how many days a week.', 'Lyoum rya7a f l-plan dyalek ({0} iyam d l-7adid f simana).':'Rest day in your plan ({0} training days a week).', 'Nhar rya7a. Mchi chwiya ila bghiti, o rje3 ghedda.':'Rest day. Take a walk if you like, and come back tomorrow.', 'Beddel l-plan':'Change plan', 'Khellih':'Keep it', 'Daz chhar 3la l-plan dyalek: {0} f nhar, {1} iyam f simana. Bghiti tbeddel?':'A month on your plan: {0} a day, {1} days a week. Want to change it?', 'seance wa7da':'one session', 'jouj seances':'two sessions',
+  'Ch7al mn seance f nhar?':'Sessions per day?', 'Seances f nhar':'Sessions per day', 'Wa7da':'One', 'Jouj (sba7 o 3chiya)':'Two (morning and evening)', 'Ch7al mn nhar f simana?':'Training days per week?', 'Iyam f simana':'Days per week', 'T9der tbeddelhom kol chhar f "Kter".':'You can change these every month in "More".', 'Khtar ch7al mn seance f nhar.':'Choose how many sessions a day.', 'Khtar ch7al mn nhar f simana.':'Choose how many days a week.', 'Lyoum rya7a f l-plan dyalek. Ghedda: {0}.':'Rest day in your plan. Tomorrow: {0}.', 'Nhar rya7a. Mchi chwiya ila bghiti, o rje3 ghedda.':'Rest day. Take a walk if you like, and come back tomorrow.', 'Beddel l-plan':'Change plan', 'Khellih':'Keep it', 'Daz chhar 3la l-program dyalek. Bghiti tbeddel fih?':'A month on this program. Want to change it?',
   'Makla d lyoum':'Today\'s food', 'Ach takol lyoum. 3ellem 3la kol wejba mnin takolha.':'What to eat today. Tick each meal when you eat it.', '✕ Bla 7lib':'✕ No dairy', 'Ila klit chi 7aja khra, kteb hna':'Ate something else? Write it here', 'Matalan: f l-ghda klit tajine l7em':'E.g. had beef tajine for lunch', 'Ta9rir d lyoum':'Today\'s report', 'Ach derti lyoum f gym o f l-makla. Nskho o lse9o l l-coach mnin trje3 l d-dar.':'What you did today at the gym and with food. Copy it and paste it to your coach when you get home.', 'Nskh ta9rir d lyoum':'Copy today\'s report', 'Ftour (sa3a 9bel gym)':'Breakfast (1 hour before the gym)', '3 bidat + chofan b l-ma (60 g) wla fakya. 9ahwa mn b3d l-makla, machi 9belha.':'3 eggs + oats cooked in water (60 g) or a fruit. Coffee after eating, not before.', 'Assiette: noss khodra, rbe3 sder djaj wla 7out (200 g), rbe3 btata wla rouz.':'Plate: half vegetables, a quarter chicken breast or fish (200 g), a quarter potato or rice.', 'Bin l-ghda o l-3cha':'Afternoon snack', '2 bidat wla 7okka tun + teffa7a wla kemcha louz.':'2 eggs or a can of tuna + an apple or a handful of almonds.', 'Soupe khodra wla 3des + 2-3 bidat wla 7out + chlada.':'Vegetable or lentil soup + 2-3 eggs or fish + salad.', '{0}: klitha':'{0}: eaten', 'Kliti {0} mn {1} wejbat · ≈{2} kcal, ≈{3} g protein. Nhar kamel: ≈{4} kcal, ≈{5} g.':'Eaten {0} of {1} meals · ≈{2} kcal, ≈{3} g protein. Full day: ≈{4} kcal, ≈{5} g.', 'Tsejjlat.':'Saved.', 'Gym':'Gym', 'ba9i ma sejjelti walou':'nothing logged yet', '{0} exercices':'{0} exercises', 'L-ma':'Water', 'kisan':'glasses',
   'Kol nhar chwiya':'A little every day',
   'Mer7ba. 3emmer l-ma3lomat dyalek merra wa7da.':'Welcome. Fill in your details once.',
@@ -43,7 +43,7 @@ const EN = {
   'T9ebsil 3des wla loubia + 150 g 7out mechwi + chlada':'A plate of lentils or beans + 150 g grilled fish + salad',
   'F blast l-khobz: rouz, btata, chofan, 3des. Zit: mel3e9a wa7da kbira f tajine dyalek.':'Instead of bread: rice, potato, oats, lentils. Oil: one tablespoon in your tajine.',
   'Ta9rir l l-coach':'Report for your coach', 'Ta9rir':'Report',
-  'Dghet "Nskh t-ta9rir" o lse9o l l-coach dyalek (Claude, OpenCode, wla chi wa7ed). Fih l-wazn, l-awzan dyal l-exercices, o l-makla.':'Tap "Copy report" and paste it to your coach (Claude, OpenCode, or a person). It has your weight, your exercise weights and your food.',
+  'Dghet "Nskh t-ta9rir" o lse9o l l-coach dyalek. Fih l-wazn, l-awzan dyal l-exercices, o l-makla.':'Tap "Copy report" and paste it to your coach. It has your weight, your exercise weights and your food.',
   'Nskh t-ta9rir':'Copy report', 'L-plan dyali':'My plan',
   'Beddel hadchi ghir ila l-wazn dyalek tbeddel bzaf wla gal lik l-coach.':'Change these only if your weight changed a lot or your coach says so.',
   'L-hadaf (kg)':'Goal (kg)', 'Awal nhar':'First day', 'kcal f nhar':'kcal per day', 'Protein f nhar (g)':'Protein per day (g)', 'Sejjel l-plan':'Save plan',
@@ -98,8 +98,8 @@ const EN = {
   // rest day, timer, water, plan meals, backup nudge
   'Rya7a':'Rest', 'Ra7a':'Rest', 'Lyoum rya7a':'Rest today', 'Rje3 l l-7adid':'Back to training',
   'Nhar rya7a. Ma kayn 7ta seance lyoum.':'Rest day. No session today.',
-  'Lyoum rya7a. Ghddan katbda mn nhar {0}.':'Rest day today. Tomorrow you start again on day {0}.',
-  'Rya7a tsejjlat. L-rotation b9at 3la 7alha.':'Rest day saved. The rotation stays where it is.',
+  'Lyoum rya7a. Ghedda: {0}.':'Rest day today. Tomorrow: {0}.',
+  'Rya7a tsejjlat.':'Rest day saved.',
   'Rya7a tms7at.':'Rest day removed.',
   '{0} nhar mtaba3':'{0} days in a row',
   'Bda':'Start', '7bes':'Stop', 'Sali. Rje3 l l-7adid.':'Time. Back to the weights.',
@@ -128,11 +128,11 @@ const EN = {
   // swap exercise
   'Beddel l-exercice':'Change exercise', 'Rje3 l l-asl':'Back to original', 'Beddelna: {0}':'Switched to: {0}',
   // light day (picked weekday)
-  'Nhar dyal l-light':'Light day', 'Ma kaynch':'None',
+  
   'Tnin':'Monday', 'Tlat':'Tuesday', 'Rba3':'Wednesday', 'Khmis':'Thursday', 'Jom3a':'Friday', 'Sbt':'Saturday', 'L-7edd':'Sunday',
   // weekly recap
   'Recap dyal simana':'This week', 'Sift':'Share', 'Seances':'Sessions', 'Mtaba3':'In a row',
-  'Hadi l-akhbar dyal 7 simanat li fatou.':'The last 7 days in short.', 'Ch7al mn wa9t':'How far back', 'Sed':'Close', 'Protein g':'Protein g',
+  'Hadi l-akhbar dyal 7 iyam li fatou.':'The last 7 days in short.', 'Ch7al mn wa9t':'How far back', 'Sed':'Close', 'Protein g':'Protein g',
   'Ma kaynch chi recap daba.':'No recap yet.', 'Nqes':'-', 'Zada':'+',
   // body photos
   'Tsawer dyal l-jism':'Body photos', 'Zid tsawira':'Add a photo', 'Ma kaynch tsawer ba9i.':'No photos yet.',
@@ -141,6 +141,19 @@ const EN = {
   'Tsawira':'Photo', '7iyed tsawira':'Delete photo', 'Tsawira tzadet.':'Photo added.',
   '{0}: reps':'{0}: reps',
   'Tnsakh. Lse3o fin bghiti.':'Copied. Paste it wherever you like.', 'Ma tsiftch.':'Could not share.',
-  'Bzaf 3la l-akhir. 7iyed chi wa7ed.':'That is the most you can add. Delete one.'
+  'Bzaf 3la l-akhir. 7iyed chi wa7ed.':'That is the most you can add. Delete one.',
+  // the weekly programme: one list of exercises per weekday
+  'Jadwal dyal simana':'Weekly program', 'L-program dyali':'My program',
+  'Khtar kol nhar: l-7adid, nhar khfif, wla rya7a. F nhar dyal l-7adid zid l-exercices dyal l-coach dyalek: smiya, sets × reps.':'Pick each day: weights, a light day or rest. On a weights day, add your coach\'s exercises: name, sets × reps.',
+  'Sejjel l-program':'Save program', 'L-program tsejjel.':'Program saved.', 'Beddel l-program':'Change program',
+  'Smiya dyal n-nhar (matalan: Dhar)':'Day name (e.g. Back)', 'Smiya dyal n-nhar':'Day name',
+  'Zid exercise':'Add exercise', 'Smiya dyal l-exercise':'Exercise name', 'Kayakhod wazn':'Takes a weight',
+  'Ms7 l-lista':'Clear the list',
+  'L-lista dyal had nhar khawya. Zid exercise wla khtar nhar khfif wla rya7a.':'This day has no exercises yet. Add one, or pick a light day or rest.',
+  'Had nhar fih l-program l-asasi dyal l-app. Zid exercise wla ms7 l-lista bach yweli dyalek.':'This day holds the base program of the app. Add an exercise or clear the list to make it yours.',
+  'Bzaf men 20 exercise f nhar.':'That is more than 20 exercises in a day.',
+  'Nhar {0} khawi: zid fih exercise, wla khtar nhar khfif wla rya7a.':'{0} is empty: add an exercise, or pick a light day or rest.',
+  'Had nhar khawi f l-program. Zid l-exercices mn "Jadwal dyal simana" f Kter.':'This day is empty in your program. Add the exercises in "Weekly program", under More.',
+  'exercice wa7ed':'1 exercise', 'Pompes 3la l-banc':'Push-ups on the bench', 'Tirage 3la l-machine':'Machine pulldown', 'Extension triceps b l-7bla':'Overhead triceps extension'
 };
 function L(s){ let out = (lang === 'en' && EN[s] != null) ? EN[s] : s; for (let i = 1; i < arguments.length; i++) out = out.split('{' + (i - 1) + '}').join(arguments[i]); return out; }

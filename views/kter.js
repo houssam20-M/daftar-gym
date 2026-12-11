@@ -1,10 +1,10 @@
-// views/kter.js - markup of the "Kter" tab: coach report, plan, backup.
-// Only HTML lives here. The code that fills it and handles its buttons: js/report.js.
+// views/kter.js - markup of the "Kter" tab: coach report, plan, the weekly programme, backup, photos.
+// Only HTML lives here. The code that fills it and handles its buttons: js/report.js (report, plan, backup) and js/session.js (programme).
 document.getElementById('app').insertAdjacentHTML('beforeend', `
 <section class="block" data-view="kter">
   <div>
     <h2>Ta9rir l l-coach</h2>
-    <p class="muted small">Dghet "Nskh t-ta9rir" o lse9o l l-coach dyalek (Claude, OpenCode, wla chi wa7ed). Fih l-wazn, l-awzan dyal l-exercices, o l-makla.</p>
+    <p class="muted small">Dghet "Nskh t-ta9rir" o lse9o l l-coach dyalek. Fih l-wazn, l-awzan dyal l-exercices, o l-makla.</p>
   </div>
   <div class="row"><button class="primary" type="button" id="repCopy">Nskh t-ta9rir</button><span class="msg" id="repMsg" role="status"></span></div>
   <textarea class="mono" id="repBox" readonly hidden aria-label="Ta9rir"></textarea>
@@ -21,26 +21,17 @@ document.getElementById('app').insertAdjacentHTML('beforeend', `
     <div class="field"><label for="pStart">Awal nhar</label><input id="pStart" type="date"></div>
     <div class="field"><label for="pKcal">kcal f nhar</label><input id="pKcal" type="number" min="1000" max="5000" step="50" inputmode="numeric"></div>
     <div class="field"><label for="pProt">Protein f nhar (g)</label><input id="pProt" type="number" min="40" max="350" step="5" inputmode="numeric"></div>
-    <div class="field wide"><span class="flabel">Ch7al mn seance f nhar?</span>
-      <div class="seg" role="radiogroup" aria-label="Seances f nhar"><input type="radio" name="pSess" id="pSess1" value="1"><label for="pSess1">Wa7da</label><input type="radio" name="pSess" id="pSess2" value="2"><label for="pSess2">Jouj (sba7 o 3chiya)</label></div>
-    </div>
-    <div class="field wide"><span class="flabel">Ch7al mn nhar f simana?</span>
-      <div class="seg" role="radiogroup" aria-label="Iyam f simana"><input type="radio" name="pDays" id="pDays3" value="3"><label for="pDays3">3</label><input type="radio" name="pDays" id="pDays4" value="4"><label for="pDays4">4</label><input type="radio" name="pDays" id="pDays5" value="5"><label for="pDays5">5</label><input type="radio" name="pDays" id="pDays6" value="6"><label for="pDays6">6</label><input type="radio" name="pDays" id="pDays7" value="7"><label for="pDays7">7</label></div>
-    </div>
-    <div class="field wide"><label for="pLight">Nhar dyal l-light</label>
-      <select id="pLight">
-        <option value="">Ma kaynch</option>
-        <option value="0">Tnin</option>
-        <option value="1">Tlat</option>
-        <option value="2">Rba3</option>
-        <option value="3">Khmis</option>
-        <option value="4">Jom3a</option>
-        <option value="5">Sbt</option>
-        <option value="6">L-7edd</option>
-      </select>
-    </div>
   </div>
   <div class="row"><button type="button" id="pSave">Sejjel l-plan</button><span class="msg" id="pMsg" role="status"></span></div>
+</section>
+
+<section class="block" data-view="kter">
+  <div>
+    <h2>Jadwal dyal simana</h2>
+    <p class="muted small">Khtar kol nhar: l-7adid, nhar khfif, wla rya7a. F nhar dyal l-7adid zid l-exercices dyal l-coach dyalek: smiya, sets × reps.</p>
+  </div>
+  <div id="weekProg"></div>
+  <div class="row"><button class="primary" type="button" id="wkSave">Sejjel l-program</button><span class="msg" id="wkMsg" role="status"></span></div>
 </section>
 
 <section class="block" data-view="kter">

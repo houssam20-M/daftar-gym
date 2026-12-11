@@ -96,15 +96,15 @@ function dayReportText(){
   const t = today(), R = [L('Ta9rir d lyoum') + ' · ' + dShort(t)], c = S.checkins[t], s = S.sessions[t], df = dayFood(t);
   if (c) R.push(L('Wazn') + ': ' + c.weightKg + ' kg');
   R.push('');
-  if (isRest(t)) R.push(L('Gym') + ': ' + L('Rya7a'));
+  if (isRest(t) || (!s && planDay(t).type === 'rest')) R.push(L('Gym') + ': ' + L('Rya7a'));
   else if (!s || !Object.keys(s.items || {}).length) R.push(L('Gym') + ': ' + L('ba9i ma sejjelti walou'));
   else {
     const items = s.items, ex = Object.keys(items).filter(k => !k.startsWith('w-'));
     const done = ex.filter(k => items[k].done).length;
     const feel = s.feel ? ' · ' + L(s.feel.charAt(0).toUpperCase() + s.feel.slice(1)) : '';
-    R.push(L('Gym') + ': ' + (s.day === 'L' ? L('Nhar khfif') : L('Nhar {0}', s.day)) + ' · ' + L('{0} exercices', done) + feel);
+    R.push(L('Gym') + ': ' + savedDayTitle(s.day) + ' · ' + (done === 1 ? L('exercice wa7ed') : L('{0} exercices', done)) + feel);
     ex.forEach(k => {
-      const it = items[k], name = EXINFO[k] ? L(EXINFO[k].name) : k;
+      const it = items[k], name = EXINFO[k] ? L(EXINFO[k].name) : (it.name || k);
       R.push('  ' + (it.done ? '✓ ' : '✕ ') + name + (it.kg != null ? ' · ' + it.kg + ' kg' : '') + (it.reps != null ? ' × ' + it.reps : ''));
     });
     if (s.note) R.push('  ' + s.note);
@@ -139,14 +139,17 @@ $('wAdd').onclick = () => setWater(1);
 $('wSub').onclick = () => setWater(-1);
 
 /* ---------- calorie nudge: the scale decides, not the mood ---------- */
-// Needs at least two weigh-ins in the last 14 days, at least 10 days apart.
+// The last weigh-in and the most recent one at least 7 days before it, both inside the last 28 days.
+// With a weekly weigh-in that is always the last two, so the advice stays the same between two weigh-ins.
 function nudgeAdvice(){
   if (plan.kcalAt && (dnum(today()) - dnum(plan.kcalAt)) / 864e5 < 14) return null; // he just changed it
-  const recent = checkins.filter(c => (dnum(today()) - dnum(c.date)) / 864e5 <= 14);
-  if (recent.length < 2) return null;
-  const first = recent[0], last = recent[recent.length-1], days = (dnum(last.date) - dnum(first.date)) / 864e5;
-  if (days < 10) return null;
-  const rate = (first.weightKg - last.weightKg) / (days / 7);
+  const t = today(), past = checkins.filter(c => c.date <= t && (dnum(t) - dnum(c.date)) / 864e5 <= 28);
+  if (past.length < 2) return null;
+  const last = past[past.length - 1];
+  let first = null;
+  for (let i = past.length - 2; i >= 0; i--){ if ((dnum(last.date) - dnum(past[i].date)) / 864e5 >= 7){ first = past[i]; break; } }
+  if (!first) return null;
+  const days = (dnum(last.date) - dnum(first.date)) / 864e5, rate = (first.weightKg - last.weightKg) / (days / 7);
   if (rate < 0.5) return { delta:-200, rate };
   if (rate > 1.5) return { delta:200, rate };
   return null;

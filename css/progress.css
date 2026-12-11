@@ -46,3 +46,17 @@ summary{cursor:pointer;font-weight:700}
 .nav .in{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:100%;max-width:560px}
 .nav a{text-decoration:none;color:var(--muted);text-align:center;padding:12px 2px;border-radius:10px;font-weight:700;font-size:13px}
 .nav a[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
+
+/* the weekly programme editor (Kter): one card per weekday */
+.wday{background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.wday h3{font-size:15px}
+.whead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.whead .seg label{padding:7px 11px;font-size:13px}
+.wlist{display:flex;flex-direction:column;gap:8px}
+.wlist input{padding:8px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 56px 76px;gap:8px;align-items:center}
+.wrow.wfoot{grid-template-columns:1fr auto;margin-top:-2px}
+.wbase{font-size:13.5px;color:var(--muted);padding:2px 0}
+.wkg{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
+.wkg input{width:auto;padding:0}
+.wrow .link{justify-self:end}

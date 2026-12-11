@@ -5,7 +5,7 @@ document.getElementById('app').insertAdjacentHTML('beforeend', `
   <div class="block-head">
     <div>
       <h2>Recap dyal simana</h2>
-      <p class="muted small">Hadi l-akhbar dyal 7 simanat li fatou.</p>
+      <p class="muted small">Hadi l-akhbar dyal 7 iyam li fatou.</p>
     </div>
     <button type="button" id="recapShare">Sift</button>
   </div>
