@@ -36,20 +36,13 @@ function report(){
     const items = Object.keys(s.items || {}).map(k => setInReport(k, s.items[k] || {})).join(', ');
     R.push('  ' + s.date + ' ' + dayInReport(s.day) + ' (week ' + s.week + ')' + (s.feel ? ', felt ' + s.feel : '') + ': ' + (items || 'nothing ticked') + (s.note ? ' | ' + s.note : ''));
   });
-  R.push(''); R.push('FOOD (last 7 days):');
-  const byDay = {}; meals.forEach(m => { (byDay[m.date] = byDay[m.date] || []).push(m); });
-  const days = Object.keys(byDay).sort().slice(-7);
-  if (!days.length) R.push('  (none yet)');
-  days.forEach(d => { const a = byDay[d]; R.push('  ' + d + ': ' + a.reduce((x,m) => x + m.kcal, 0) + ' kcal, ' + a.reduce((x,m) => x + m.proteinG, 0) + ' g protein | ' + a.map(m => m.text + (m.kcal ? '' : ' (kcal unknown)')).join('; ') + (S.water[d] ? ' | water ' + S.water[d] + '/12' : '')); });
+  R.push(''); R.push('FOOD (what he wrote, last 7 days):');
+  const foodDays = [...new Set([...Object.keys(S.dayfood), ...Object.keys(S.water)])].filter(d => d <= today()).sort().slice(-7);
+  if (!foodDays.length) R.push('  (nothing written)');
+  foodDays.forEach(d => R.push('  ' + d + ': ' + ((S.dayfood[d] && S.dayfood[d].note) || '-') + (S.water[d] ? ' | water ' + S.water[d] + '/12' : '')));
   R.push('Goal: ' + goalType() + '.');
-  R.push(''); R.push('MEAL LIST: ' + (S.menu.length ? S.menu.map(m => m.name + ' ' + m.kcal + 'kcal/' + m.proteinG + 'g').join('; ') : '(empty)'));
-  R.push('MEALS EATEN (last 7 days):'); 
-  const fdays = Object.keys(S.dayfood).sort().slice(-7);
-  if (!fdays.length) R.push('  (none yet)');
-  fdays.forEach(d => { const f = S.dayfood[d], tot = eatenTotals(d); R.push('  ' + d + ': ' + (S.menu.filter(m => f.eaten[m.id]).map(m => m.name).join(', ') || 'none') + ' = ' + tot.kcal + ' kcal, ' + tot.prot + ' g' + (f.note ? ' | ' + f.note : '') + (S.water[d] ? ' | water ' + S.water[d] + '/12' : '')); });
   const rests = Object.keys(S.rests).sort().slice(-10);
   R.push(''); R.push('REST DAYS (last 10): ' + (rests.length ? rests.join(', ') : 'none'));
-  if (S.water[today()]) R.push('Water today: ' + S.water[today()] + '/12 glasses.');
   return R.join('\n');
 }
 async function copyText(text, box, msg, okText){

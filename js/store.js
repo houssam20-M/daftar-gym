@@ -20,7 +20,6 @@ function clean(o){
     if (['dar','en'].includes(o.settings.lang)) out.settings.lang = o.settings.lang;
     if (typeof o.settings.backupAt === 'string' && !isNaN(Date.parse(o.settings.backupAt))) out.settings.backupAt = o.settings.backupAt;
     if (Number(o.settings.v) === 2) out.settings.v = 2;
-    if (Number(o.settings.menuV) === 1) out.settings.menuV = 1;
   }
   const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
   if (o.checkins && typeof o.checkins === 'object') for (const k in o.checkins) { const c = o.checkins[k]; if (isDate(k) && c && typeof c.weightKg === 'number') out.checkins[k] = { ...c, date:k }; }
@@ -31,14 +30,14 @@ function clean(o){
     name: String(f.name).slice(0, 60), kcal: Math.max(0, Math.min(3000, Math.round(Number(f.kcal) || 0))),
     proteinG: Math.max(0, Math.min(300, Math.round(Number(f.proteinG) || 0))), off: !!f.off }));
   if (o.swaps && typeof o.swaps === 'object') for (const k in o.swaps) if (typeof o.swaps[k] === 'string' && o.swaps[k]) out.swaps[k] = o.swaps[k];
-  // dayfood[date] = { eaten: { ftour:true, ... }, note: '...' }: the plan meals he ticked that day.
+  // dayfood[date] = { note: '...' }: what he wrote about his food that day. eaten: ticks of the old meal list, kept, not shown.
   if (o.dayfood && typeof o.dayfood === 'object') for (const k in o.dayfood) {
     const d = o.dayfood[k]; if (!isDate(k) || !d || typeof d !== 'object') continue;
     const eaten = {}; if (d.eaten && typeof d.eaten === 'object') for (const m in d.eaten) if (d.eaten[m] && /^[a-z0-9-]{1,20}$/.test(m)) eaten[m] = true;
     const note = typeof d.note === 'string' ? d.note.slice(0, 600) : '';
     if (Object.keys(eaten).length || note) out.dayfood[k] = note ? { eaten, note } : { eaten };
   }
-  // menu = his own meals: [{ id, name, desc, kcal, proteinG }]. Empty for a new user.
+  // menu: his meal list from before the food log was removed (2026-12-11). Kept in the save, no longer shown.
   if (Array.isArray(o.menu)) out.menu = o.menu.filter(m => m && m.name && /^[a-z0-9-]{1,20}$/.test(String(m.id || ''))).slice(0, 30).map(m => ({
     id: String(m.id), name: String(m.name).slice(0, 60), desc: typeof m.desc === 'string' ? m.desc.slice(0, 160) : '',
     kcal: Math.max(0, Math.min(3000, Math.round(Number(m.kcal) || 0))), proteinG: Math.max(0, Math.min(300, Math.round(Number(m.proteinG) || 0))) }));

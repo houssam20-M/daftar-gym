@@ -1,6 +1,6 @@
 // boot.js - tabs, first run and the start of the app.
 /* ---------- tabs ---------- */
-const VIEWS = ['lyoum','simana','t9eddom','makla','kter','settings'];
+const VIEWS = ['lyoum','simana','t9eddom','kter','settings'];
 let lastTab = 'lyoum'; // where the back button of Settings returns
 function route(){
   const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'lyoum';
@@ -90,7 +90,6 @@ $('suBack').onclick = () => { $('suResult').hidden = true; $('suForm').hidden = 
 $('suEnter').onclick = () => {
   if (!pending) return;
   S.plan = pending.plan;
-  S.settings.menuV = 1; // a new user starts with an empty food list
   // The starting weight is the weigh-in of the first day (today when that day is still ahead).
   const d = pending.plan.startDate <= today() ? pending.plan.startDate : today();
   if (!S.checkins[d]) S.checkins[d] = { date: d, weightKg: pending.weightKg, note: 'Wazn d l-bdya', savedAt: new Date().toISOString() };
@@ -98,7 +97,7 @@ $('suEnter').onclick = () => {
 };
 
 /* ---------- boot ---------- */
-function renderAll(force){ if (!hasPlan(S.plan)) return; renderPlanBanner(); renderStats(); renderSession(force); renderChart(); renderTable(); renderMeals(); renderWater(); renderBackupBanner(); renderProgression(); renderRecap(); renderNudge(); renderMyFoods(); renderPhotos(); wkRender(); }
+function renderAll(force){ if (!hasPlan(S.plan)) return; renderPlanBanner(); renderStats(); renderSession(force); renderChart(); renderTable(); renderWater(); renderFoodNote(); renderBackupBanner(); renderProgression(); renderRecap(); renderNudge(); renderPhotos(); wkRender(); }
 function setView(v){ view = v; $('vWeek').setAttribute('aria-pressed', v === 'week'); $('vMonth').setAttribute('aria-pressed', v === 'month'); renderChart(); renderTable(); }
 $('vWeek').onclick = () => setView('week'); $('vMonth').onclick = () => setView('month');
 $('vRange').addEventListener('click', e => {
@@ -107,7 +106,7 @@ $('vRange').addEventListener('click', e => {
   $('vRange').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
   renderChart();
 });
-load(); migrateWeek(); migrateMenu(); applyTheme(); showStorageState();
+load(); migrateWeek(); applyTheme(); showStorageState();
 $('ciDate').value = today(); syncSettingsUI(); wkLoad();
 if (hasPlan(S.plan)) enterApp(); else showSetup();
 applyLang();

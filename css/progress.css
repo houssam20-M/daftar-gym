@@ -43,7 +43,7 @@ summary{cursor:pointer;font-weight:700}
 
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
-.nav .in{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:100%;max-width:560px}
+.nav .in{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;max-width:560px}
 .nav a{text-decoration:none;color:var(--muted);text-align:center;padding:12px 2px;border-radius:10px;font-weight:700;font-size:13px}
 .nav a[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 

@@ -6,7 +6,6 @@ document.body.insertAdjacentHTML('beforeend', `
     <a href="#lyoum">Lyoum</a>
     <a href="#simana">Simana</a>
     <a href="#t9eddom">T9eddom</a>
-    <a href="#makla">Makla</a>
     <a href="#kter">Kter</a>
   </div>
 </nav>

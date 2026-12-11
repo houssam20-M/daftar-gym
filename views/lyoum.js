@@ -1,5 +1,5 @@
-// views/lyoum.js - markup of the "Lyoum" tab: summary tiles and today's session.
-// Only HTML lives here. The code that fills it and handles its buttons: js/stats.js, js/session.js.
+// views/lyoum.js - markup of the "Lyoum" tab: summary tiles, water, today's session, the food note, today's report.
+// Only HTML lives here. The code that fills it and handles its buttons: js/stats.js, js/session.js, js/food.js.
 document.getElementById('app').insertAdjacentHTML('beforeend', `
 <div class="stats" id="stats" data-view="lyoum">
   <div class="stat"><div class="lbl">Wazn daba</div><div class="val num" id="sNow">—</div><div class="sub" id="sNowSub">&nbsp;</div></div>
@@ -7,6 +7,12 @@ document.getElementById('app').insertAdjacentHTML('beforeend', `
   <div class="stat"><div class="lbl">Ba9i l l-hadaf</div><div class="val num" id="sLeft">—</div><div class="sub" id="sLeftSub">&nbsp;</div></div>
   <div class="stat"><div class="lbl">BMI</div><div class="val num" id="sBmi">—</div><div class="sub" id="sBmiSub">&nbsp;</div></div>
 </div>
+
+<section class="block water" id="water" data-view="lyoum">
+  <div class="top"><span>L-ma lyoum</span><span class="num" id="mWaterTxt">0 / 12 kisan</span></div>
+  <div class="bar"><i id="mWaterBar"></i></div>
+  <div class="row"><button type="button" id="wAdd">+ Kas</button><button type="button" class="link" id="wSub">− Kas</button></div>
+</section>
 
 <section class="block" id="seance" data-view="lyoum">
   <div class="block-head">
@@ -44,5 +50,24 @@ document.getElementById('app').insertAdjacentHTML('beforeend', `
     <button type="button" id="sxRest">Lyoum rya7a</button>
     <span class="msg" id="sxRestMsg" role="status"></span>
   </div>
+</section>
+
+<section class="block" id="foodnote" data-view="lyoum">
+  <div>
+    <h2>Makla d lyoum</h2>
+    <p class="muted small">Kteb chno kliti lyoum, bach ymchi f ta9rir l l-coach.</p>
+  </div>
+  <div class="field"><textarea id="dfNote" class="grow" rows="1" maxlength="600" placeholder="Matalan: ftour 3 bidat + chofan, ghda tajine djaj, 3cha 3des o 3 bid" aria-label="Makla d lyoum"></textarea></div>
+  <span class="msg" id="dfMsg" role="status"></span>
+</section>
+
+<section class="block" id="dayReport" data-view="lyoum">
+  <div>
+    <h2>Ta9rir d lyoum</h2>
+    <p class="muted small">Ach derti lyoum f gym o f l-makla. Nskho o lse9o l l-coach mnin trje3 l d-dar.</p>
+  </div>
+  <pre class="dayrep" id="dayRep"></pre>
+  <div class="row"><button class="primary" type="button" id="dayRepCopy">Nskh ta9rir d lyoum</button><span class="msg" id="dayRepMsg" role="status"></span></div>
+  <textarea class="mono" id="dayRepBox" readonly hidden aria-label="Ta9rir"></textarea>
 </section>
 `);

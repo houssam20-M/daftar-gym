@@ -1,5 +1,5 @@
 // Offline shell for Daftar l-Gym. Bump CACHE when index.html changes so phones pick up the new version.
-const CACHE = 'daftar-gym-v24';
+const CACHE = 'daftar-gym-v25';
 const FILES = [
   './',
   'index.html',
@@ -19,7 +19,6 @@ const FILES = [
   'views/lyoum.js',
   'views/simana.js',
   'views/t9eddom.js',
-  'views/makla.js',
   'views/kter.js',
   'views/settings.js',
   'views/nav.js',
